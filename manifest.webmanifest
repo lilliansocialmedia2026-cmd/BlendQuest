@@ -1,0 +1,19 @@
+{
+  "name": "BlendQuest — Learn to Build Games",
+  "short_name": "BlendQuest",
+  "description": "A playful bilingual coding adventure with Byte.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5df",
+  "theme_color": "#32145b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

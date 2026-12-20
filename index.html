@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#32145b">
+  <meta name="description" content="BlendQuest — learn Python and game development through playful quests.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>BlendQuest</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BlendQuest home"><span class="brand-mark">✦</span><span>Blend<span>Quest</span></span></a>
+      <div class="top-actions">
+        <span class="pill" id="rankPill">🥉 Code Rookie</span>
+        <button class="icon-btn" id="langBtn" aria-label="Change language">عربي</button>
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">YOUR GAME-DEVELOPER JOURNEY STARTS HERE</p>
+          <h1 data-i18n="heroTitle">Learn to code.<br><em>Build your worlds.</em></h1>
+          <p class="muted" data-i18n="heroText">Join Byte on a colorful adventure from your first Python line to your own playable projects.</p>
+          <div class="hero-actions">
+            <button class="primary" id="continueBtn" data-i18n="continue">Continue adventure →</button>
+            <button class="secondary" id="studioJump" data-i18n="openStudio">Open project studio</button>
+          </div>
+          <div class="stats-row">
+            <div><b id="xpCount">0</b><small>XP</small></div>
+            <div><b id="gemCount">0</b><small data-i18n="gems">GEMS</small></div>
+            <div><b id="lessonCount">0/8</b><small data-i18n="mastered">MASTERED</small></div>
+          </div>
+        </div>
+        <div class="byte-stage" aria-label="Byte the purple robot">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="byte" id="byte">
+            <div class="antenna"><i></i></div><div class="head"><div class="face"><span class="eye"></span><span class="eye"></span><span class="smile"></span></div></div>
+            <div class="body-bot"><span class="star">★</span></div><div class="arm arm-left"></div><div class="arm arm-right"></div><div class="leg leg-left"></div><div class="leg leg-right"></div>
+          </div>
+          <div class="stage-tag">BYTE <span>•</span> YOUR CODING BUDDY</div>
+          <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+        </div>
+      </section>
+
+      <section class="section-head"><div><p class="eyebrow" data-i18n="chooseWorld">CHOOSE YOUR NEXT WORLD</p><h2 data-i18n="worldsTitle">Adventure map</h2></div><span class="section-note" data-i18n="worldsNote">New skills unlock new places</span></section>
+      <section class="world-grid" id="worldGrid"></section>
+
+      <section class="section-head"><div><p class="eyebrow" data-i18n="playLearn">PLAY • THINK • CREATE</p><h2 data-i18n="activitiesTitle">Training arcade</h2></div></section>
+      <section class="activity-grid">
+        <button class="activity-card subway" data-open="subway"><span class="activity-icon">🚇</span><b data-i18n="subway">Metro Rush</b><small data-i18n="subwayDesc">Dodge, jump and collect</small><span class="card-arrow">↗</span></button>
+        <button class="activity-card detective" data-open="debug"><span class="activity-icon">🕵️</span><b data-i18n="debug">Bug Detective</b><small data-i18n="debugDesc">Find and fix broken code</small><span class="card-arrow">↗</span></button>
+        <button class="activity-card puzzle" data-open="puzzle"><span class="activity-icon">🧩</span><b data-i18n="puzzle">Logic Lab</b><small data-i18n="puzzleDesc">Solve a thinking puzzle</small><span class="card-arrow">↗</span></button>
+        <button class="activity-card wardrobe" data-open="skins"><span class="activity-icon">🎨</span><b data-i18n="wardrobe">Byte's wardrobe</b><small data-i18n="wardrobeDesc">Unlock your look</small><span class="card-arrow">↗</span></button>
+      </section>
+
+      <section class="section-head" id="studio"><div><p class="eyebrow" data-i18n="makeSomething">MAKE SOMETHING YOURS</p><h2 data-i18n="studioTitle">Project studio</h2></div><span class="section-note" data-i18n="studioNote">Your ideas become games</span></section>
+      <section class="studio-card panel">
+        <div class="studio-art"><div class="mini-world">🌲 <span>🏰</span> 🌙<div class="mini-byte">🤖</div></div></div>
+        <div class="studio-copy"><h3 data-i18n="studioHeading">Your first game starts with an idea.</h3><p class="muted" data-i18n="studioText">Plan a project, describe its player, goal and mechanics, then keep improving it as you learn.</p><button class="primary" id="createProject" data-i18n="newProject">＋ Create a project</button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="active" data-nav="home"><span>⌂</span><small data-i18n="home">Home</small></button>
+      <button data-nav="learn"><span>📚</span><small data-i18n="learn">Learn</small></button>
+      <button data-nav="play"><span>🎮</span><small data-i18n="play">Play</small></button>
+      <button data-nav="studio"><span>🛠️</span><small data-i18n="studioNav">Studio</small></button>
+      <button data-nav="profile"><span>👤</span><small data-i18n="profile">Profile</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
