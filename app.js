@@ -119,6 +119,74 @@ document.addEventListener("click", (event) => {
     }
   }, 50);
 });
+// BYTE EMOTION CONTROLLER 2.0
+
+(function () {
+  const robot = document.getElementById("byte");
+  const bubble = document.getElementById("byteMessage");
+  const talkButton = document.getElementById("byteTalk");
+
+  if (!robot) return;
+
+  function setByteEmotion(emotion) {
+    robot.classList.remove(
+      "happy",
+      "surprised",
+      "sad",
+      "waving",
+      "byte-cheer"
+    );
+
+    void robot.offsetWidth;
+    robot.classList.add(emotion);
+
+    clearTimeout(window.byteEmotionTimer);
+
+    window.byteEmotionTimer = setTimeout(() => {
+      robot.classList.remove(emotion);
+    }, 1800);
+  }
+
+  // Byte greets the player with a wave
+  setByteEmotion("waving");
+
+  // Every conversation gives Byte a new expression
+  let mood = 0;
+
+  talkButton?.addEventListener("click", () => {
+    const emotions = [
+      "happy",
+      "surprised",
+      "waving",
+      "happy",
+      "surprised"
+    ];
+
+    setByteEmotion(emotions[mood % emotions.length]);
+    mood++;
+  });
+
+  // React when Byte's dialogue changes
+  if (bubble) {
+    const observer = new MutationObserver(() => {
+      const message = bubble.textContent.toLowerCase();
+
+      if (/wrong|mistake|try again|غلط|خطأ/.test(message)) {
+        setByteEmotion("sad");
+      } else if (/amazing|correct|proud|رائع|صحيح|ممتاز/.test(message)) {
+        setByteEmotion("happy");
+      } else {
+        setByteEmotion("surprised");
+      }
+    });
+
+    observer.observe(bubble, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+})();
 $("#soundBtn").onclick=()=>{state.sound=!state.sound;save();render();toast(state.sound?"Sound effects enabled":"Sound muted")};
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
