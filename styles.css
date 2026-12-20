@@ -6,3 +6,80 @@
 .modal-backdrop[hidden] {
     display: none !important;
 }
+/* BYTE INTERACTIVE ANIMATIONS */
+
+.byte {
+  transform-origin: center bottom;
+  transition: transform 0.25s ease;
+}
+
+.byte-cheer {
+  animation: byteCelebrate 0.8s ease-in-out;
+}
+
+@keyframes byteCelebrate {
+  0% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-25px) rotate(-10deg); }
+  50% { transform: translateY(-35px) rotate(10deg); }
+  75% { transform: translateY(-15px) rotate(-5deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+.byte-chat {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: min(260px, 90%);
+  text-align: center;
+}
+
+.byte-message {
+  background: #fff0b8;
+  color: #42176d;
+  border: 3px solid #a66be0;
+  border-radius: 20px;
+  padding: 12px;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #7040a5;
+  animation: bubblePop 0.35s ease;
+}
+
+.byte-talk {
+  margin-top: 10px;
+  border: 0;
+  border-radius: 30px;
+  background: #702db1;
+  color: #fff;
+  padding: 10px 20px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.byte-talk:hover {
+  transform: scale(1.08);
+  background: #a23ed0;
+}
+
+@keyframes bubblePop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.byte .eye {
+  animation: byteBlink 4s infinite;
+}
+
+@keyframes byteBlink {
+  0%, 45%, 49%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .byte-cheer,
+  .byte-message,
+  .byte .eye {
+    animation: none !important;
+  }
+}
