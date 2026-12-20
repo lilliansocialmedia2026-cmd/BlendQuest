@@ -125,6 +125,49 @@
   border-radius: 25px;
   font-weight: 900;
 }
+      /* BYTE EMOTIONS 2.0 */
+
+.byte {
+  transition: transform .3s ease;
+}
+
+.byte.happy {
+  animation: byteHappy .65s ease;
+}
+
+.byte.surprised {
+  animation: byteSurprised .5s ease;
+}
+
+.byte.sad {
+  animation: byteSad .6s ease;
+}
+
+.byte.waving .arm-right {
+  animation: byteWave .35s ease-in-out 4;
+  transform-origin: top center;
+}
+
+@keyframes byteHappy {
+  0%,100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-28px) rotate(-8deg); }
+  60% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes byteSurprised {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12) translateY(-10px); }
+}
+
+@keyframes byteSad {
+  0%,100% { transform: rotate(0); }
+  50% { transform: rotate(-8deg) translateY(5px); }
+}
+
+@keyframes byteWave {
+  0%,100% { transform: rotate(0); }
+  50% { transform: rotate(-55deg); }
+}
     animation: none !important;
   }
 }
