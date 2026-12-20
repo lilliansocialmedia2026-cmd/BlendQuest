@@ -49,6 +49,76 @@ $("#continueBtn").onclick=()=>openLearn();$("#studioJump").onclick=openStudio;$(
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>({subway:openSubway,debug:openDebug,puzzle:openPuzzle,skins:openSkins}[b.dataset.open])());
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active",x===b));({home:()=>window.scrollTo({top:0,behavior:"smooth"}),learn:openLearn,play:openPlay,studio:openStudio,profile:openProfile}[b.dataset.nav])()});
 $("#langBtn").onclick=()=>{state.lang=state.lang==="en"?"ar":"en";save();render()};
+// BYTE INTERACTIVE PERSONALITY
+const byteDialogues = {
+  en: [
+    "Hey, Player! Ready for an adventure? 🚀",
+    "Psst! I've got a secret coding trick! 🤫",
+    "Let's build something AMAZING today! ✨",
+    "My circuits are excited! Are yours? 💜",
+    "Every bug is a mystery waiting to be solved! 🔎"
+  ],
+  ar: [
+    "أهلاً يا بطل! جاهز للمغامرة؟ 🚀",
+    "عندي سر برمجي إلك! 🤫",
+    "يلا نبني إشي رهيب اليوم! ✨",
+    "دوائري الإلكترونية متحمسة! 💜",
+    "كل خطأ برمجي لغز بدنا نحلّه! 🔎"
+  ]
+};
+
+let byteDialogueIndex = 0;
+
+function byteSpeak(message) {
+  const bubble = document.getElementById("byteMessage");
+  const robot = document.getElementById("byte");
+
+  if (!bubble || !robot) return;
+
+  bubble.textContent = message;
+
+  robot.classList.remove("byte-cheer");
+  void robot.offsetWidth;
+  robot.classList.add("byte-cheer");
+
+  clearTimeout(window.byteCheerTimer);
+
+  window.byteCheerTimer = setTimeout(() => {
+    robot.classList.remove("byte-cheer");
+  }, 900);
+}
+
+document.getElementById("byteTalk")?.addEventListener("click", () => {
+  const language = state.lang === "ar" ? "ar" : "en";
+  const messages = byteDialogues[language];
+
+  byteSpeak(messages[byteDialogueIndex % messages.length]);
+
+  byteDialogueIndex++;
+});
+
+// Byte reacts to quiz answers
+document.addEventListener("click", (event) => {
+  const answer = event.target.closest(".answer");
+
+  if (!answer) return;
+
+  setTimeout(() => {
+    if (answer.classList.contains("correct")) {
+      byteSpeak(
+        state.lang === "ar"
+          ? "يا سلام! جواب صحيح! أنا فخور فيك! 🎉"
+          : "AMAZING! You got it right! I'm proud of you! 🎉"
+      );
+    } else if (answer.classList.contains("wrong")) {
+      byteSpeak(
+        state.lang === "ar"
+          ? "ولا يهمك! الأخطاء بتعلّمنا. جرّب مرة ثانية! 💜"
+          : "No worries! Mistakes help us learn. Keep trying! 💜"
+      );
+    }
+  }, 50);
+});
 $("#soundBtn").onclick=()=>{state.sound=!state.sound;save();render();toast(state.sound?"Sound effects enabled":"Sound muted")};
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
